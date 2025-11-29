@@ -7,7 +7,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Pages
-import HomePage from './pages/HomePage';
+import HomePage from './features/home/pages/HomePage';
 import DashboardPage from './features/dashboard/pages/DashboardPage';
 
 // Features

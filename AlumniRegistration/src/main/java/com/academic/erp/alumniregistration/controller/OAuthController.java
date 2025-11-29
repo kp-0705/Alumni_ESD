@@ -3,6 +3,8 @@ package com.academic.erp.alumniregistration.controller;
 import com.academic.erp.alumniregistration.config.OAuth2Properties;
 import com.academic.erp.alumniregistration.dto.GoogleTokenResponse;
 import com.academic.erp.alumniregistration.service.TokenService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,22 +17,23 @@ import org.springframework.web.servlet.view.RedirectView;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-/**
- * OAuth Controller
- * Handles OAuth2 authorization code flow endpoints
+/*
+  OAuth Controller
+  Handles OAuth2 authorization code flow endpoints
  */
 @RestController
 @RequestMapping("/api/oauth")
 @RequiredArgsConstructor
 @Slf4j
+@Tag(name = "OAuth2 Authentication", description = "Google OAuth2 authorization code flow endpoints")
 public class OAuthController {
 
     private final OAuth2Properties oauth2Properties;
     private final TokenService tokenService;
 
-    /**
-     * Step 1: Initiates OAuth2 flow by redirecting to Google
-     */
+    // Step 1: Initiates OAuth2 flow by redirecting to Google
+
+    @Operation(summary = "Initiate OAuth2 login", description = "Redirects user to Google OAuth2 authorization page")
     @GetMapping("/login")
     public RedirectView login() {
         log.info("Initiating OAuth2 login flow");
@@ -41,9 +44,9 @@ public class OAuthController {
         return new RedirectView(googleAuthUrl);
     }
 
-    /**
-     * Step 2: OAuth2 callback - receives authorization code from Google
-     */
+    // Step 2: OAuth2 callback - receives authorization code from Google
+
+    @Operation(summary = "OAuth2 callback", description = "Handles Google OAuth2 callback, exchanges authorization code for tokens, and stores them in session")
     @GetMapping("/oauth2/callback")
     public RedirectView callback(
             @RequestParam("code") String code,
@@ -90,9 +93,8 @@ public class OAuthController {
         }
     }
 
-    /**
-     * Step 6: Logout - clears session and cookies
-     */
+    // Step 6: Logout - clears session and cookies
+    @Operation(summary = "Sign out", description = "Invalidates user session and clears authentication cookies")
     @PostMapping("/signout")
     public void signout(HttpServletRequest request, HttpServletResponse response) {
         log.info("Processing logout");
@@ -115,9 +117,8 @@ public class OAuthController {
         response.setStatus(HttpServletResponse.SC_OK);
     }
 
-    /**
-     * Build Google OAuth authorization URL
-     */
+    // Build Google OAuth authorization URL
+
     private String buildGoogleAuthUrl() {
         StringBuilder url = new StringBuilder(oauth2Properties.getAuthorizationUri());
         url.append("?client_id=").append(URLEncoder.encode(oauth2Properties.getClientId(), StandardCharsets.UTF_8));

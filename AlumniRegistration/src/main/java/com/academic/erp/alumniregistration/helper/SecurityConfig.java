@@ -29,6 +29,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Allow OAuth2 endpoints
                         .requestMatchers("/api/oauth/**", "/api/oauth2/**").permitAll()
+                        // Allow Swagger UI and API documentation
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-resources/**").permitAll()
                         // Allow alumni registration
                         // .requestMatchers("/api/alumni/register", "/api/alumni/search").permitAll()
                         .anyRequest().authenticated())

@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authService, alumniService } from '../../../services';
+import { authService } from '../../../services';
 
 const DashboardPage: React.FC = () => {
     const navigate = useNavigate();

@@ -2,51 +2,36 @@ package com.academic.erp.alumniregistration.controller;
 
 import com.academic.erp.alumniregistration.dto.GoogleAuthRequest;
 import com.academic.erp.alumniregistration.dto.GoogleAuthResponse;
-import com.academic.erp.alumniregistration.dto.LoginRequest;
 import com.academic.erp.alumniregistration.dto.RegistrationRequest;
 import com.academic.erp.alumniregistration.dto.SearchRequest;
 import com.academic.erp.alumniregistration.dto.SearchResponse;
-import com.academic.erp.alumniregistration.entity.Alumni;
 import com.academic.erp.alumniregistration.service.AlumniService;
 import com.academic.erp.alumniregistration.service.GoogleAuthService;
-import com.academic.erp.alumniregistration.exception.InvalidCredentialsException;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RequiredArgsConstructor
 @Slf4j
 @RestController
 @RequestMapping("/api/alumni/")
+@Tag(name = "Alumni Management", description = "API endpoints for alumni search, registration, and Google authentication")
 
 public class AlumniController {
     private final AlumniService alumniService;
     private final GoogleAuthService googleAuthService;
 
-    @GetMapping("login")
-    public ResponseEntity<String> loginInfo() {
-        return ResponseEntity.ok(
-                "This endpoint only supports POST. Use POST with JSON: {\"email\":\"...\", \"password\":\"...\"}");
-    }
-
-    @PostMapping("login")
-    public ResponseEntity<String> loginAlumni(@RequestBody @Valid LoginRequest loginRequest) {
-        String token = alumniService.loginAlumni(loginRequest);
-        if (token != null) {
-            return ResponseEntity.ok(token);
-        }
-        throw new InvalidCredentialsException("Invalid credentials provided.");
-    }
-
+    @Operation(summary = "Register a new alumni", description = "Creates a new alumni record with educational qualifications and work experiences")
     @PostMapping("register")
     public ResponseEntity<String> registerAlumni(@RequestBody @Valid RegistrationRequest registrationRequest) {
         return ResponseEntity.ok(alumniService.registerAlumni(registrationRequest));
     }
 
+    @Operation(summary = "Search for alumni", description = "Searches for alumni by first name, last name, and passing year")
     @PostMapping("search")
     public ResponseEntity<SearchResponse> searchAlumni(@RequestBody SearchRequest searchRequest) {
         System.out.println("=== CONTROLLER: Search request received ===");
@@ -57,6 +42,7 @@ public class AlumniController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(summary = "Verify Google ID token", description = "Verifies a Google ID token and returns user information")
     @PostMapping("google/verify")
     public ResponseEntity<GoogleAuthResponse> verifyGoogleToken(@RequestBody @Valid GoogleAuthRequest request) {
         log.info("Received Google verification request");
